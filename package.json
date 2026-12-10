@@ -1,0 +1,37 @@
+{
+	"name": "template-sdk",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Template de SDK TypeScript",
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		}
+	},
+	"scripts": {
+		"build": "bun run build.ts",
+		"prepack": "bun run build",
+		"check": "tsc --noEmit",
+		"test": "bun test",
+		"lint": "oxlint",
+		"lint:fix": "oxlint --fix",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check"
+	},
+	"devDependencies": {
+		"@types/bun": "^1.3.11",
+		"bun-plugin-dts": "^0.4.0",
+		"oxfmt": "^0.43.0",
+		"oxlint": "^1.58.0",
+		"typescript": "^5.0.0"
+	}
+}

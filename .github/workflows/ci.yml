@@ -1,0 +1,49 @@
+name: Intégration continue
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Qualité, tests et compilation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Installer Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Installer les dépendances
+        run: bun install --frozen-lockfile
+
+      - name: Vérifier le lint
+        run: bun run lint
+
+      - name: Vérifier le formatage
+        run: bun run format:check
+
+      - name: Compiler le projet
+        run: bun run build
+
+      - name: Vérifier les types
+        run: bun run check
+
+      - name: Exécuter les tests
+        run: bun run test

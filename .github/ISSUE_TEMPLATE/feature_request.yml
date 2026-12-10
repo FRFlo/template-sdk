@@ -1,0 +1,28 @@
+name: Proposer une évolution
+description: Suggérer une amélioration ou une nouvelle fonctionnalité sous format conventionnel.
+title: "feat: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Le titre doit commencer par `feat: ` ou `feat(scope): `.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problème à résoudre
+      description: Quel besoin ou quelle difficulté cette proposition adresse-t-elle ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+      description: Décrivez la solution que vous aimeriez voir.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+    validations:
+      required: false
